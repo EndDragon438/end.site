@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        {{ head_playground }}
+    </head>
+    <body id="top">
+        {{ before }}
+        {{ header_playground }}
+        <main id="content">
+            <div>
+                <h1>JS Tabs</h1>
+                <p>
+                    &emsp;While i'd point people towards my <a href="./nojs_tabs.html">NoJS Tabs</a> first,
+                    sometimes that just doesn't quite cut it. This guide is mostly meant as a replacement for the
+                    <a href="https://www.w3schools.com/howto/howto_js_tabs.asp">w3schools tutorial</a> that i often
+                    see recommended for implementing tabs, but like a lot of the w3schools tutorials while it's a good
+                    starting point, it's woefully out of date and not particularly robust.
+                </p>
+                <p>
+                    &emsp;My approach should work back to IE11 and be pretty simple to use and understand. It's based around
+                    custom data attributes for both the functionality and the options. If you haven't seen data attributes before,
+                    don't worry! they're used just like other HTML attributes (class, id, href, etc.) and i've set them up so
+                    they're not complicated at all. First off, here's the markup:
+                </p>
+                <p>
+                    &emsp;at the most basic, this is all you need. one button, with the "tabButton" class and a "data-tab"
+                    attribute with the ID of the tab you want it to open. this can technically be any element
+                    but it absolutely should always be a &lt;button&gt; for accessibility and semantics. then, one tab, with
+                    the "tab" class and an ID which you use in the button. this can be any element, and you could absolutely
+                    swap it if you'd like.
+                </p>
+                <p>
+                    &emsp;i'll explain more later, but because the "data-tab-group" attribute isn't set,
+                    this tab is assigned to the group "default", grouping up with all other
+                    default group tabs and unset group tabs.
+                </p>
+<pre>
+&lt;button class="tabButton" data-tab="firstTab"&gt;First Tab&lt;/button&gt;
+&lt;div class="tab" id="firstTab"&gt;
+    put whatever content in here!
+&lt;/div&gt;
+&lt;!-- and now, you can add more tabs! --&gt;
+&lt;button class="tabButton" data-tab="secondTab"&gt;Second Tab&lt;/button&gt;
+&lt;div class="tab" id="secondTab"&gt;
+    put whatever content in here!
+&lt;/div&gt;
+</pre>
+                <p>
+                    &emsp;you can set a tab to be open by default by adding the "active" class to both the tabButton and tab of
+                    the pair. you should only do this on one tab of the group, but technically it doesn't entirely break if you do multiple.
+                </p>
+<pre>
+&lt;button class="tabButton active" data-tab="thirdTab"&gt;Third Tab&lt;/button&gt;
+&lt;div class="tab active" id="thirdTab"&gt;
+    put whatever content in here!
+&lt;/div&gt;
+</pre>
+                <p>
+                    &emsp;now, let's talk more about tab groups. you can assign a tab group with
+                    the "data-tab-group" attribute, basically like assigning an ID.
+                </p>
+                <p>
+                    &emsp;tabs that share a tab group will only allow a maximum of one tab among
+                    them to be open at once, basically just how tabs usually work (as opposed
+                    to like, a bunch of dropdowns). When you activate one tab in a group, all the other tabs
+                    in that group will be deactivated.
+                </p>
+                <p>
+                    &emsp;both tabs and tabButtons need to have a "data-tab-group" attribute if one of them has it,
+                    and they do need to match between paired tabButtons/tabs.
+                    
+                    if a tab or a button is left without any data-tab-group it will be set to "default", and be
+                    a part of the "default" tab group.
+                </p>
+<pre>
+&lt;button class="tabButton" data-tab="fourthTab"&gt;Fourth Tab&lt;/button&gt;
+&lt;div class="tab" id="fourthTab" data-tab-group="groupA"&gt;
+    put whatever content in here!
+&lt;/div&gt;
+&lt;button class="tabButton" data-tab="fifthTab"&gt;Fifth Tab&lt;/button&gt;
+&lt;div class="tab" id="fifthTab" data-tab-group="groupA"&gt;
+    put whatever content in here!
+&lt;/div&gt;
+</pre>
+                <p>
+                    &emsp;and finally, there's the "data-tab-active" attribute. all this does is set whether
+                    a tab group can have no tabs open, or if it always needs to have one tab open. by default
+                    a tab group can have none open, so to change that you can set the attribute to "always" (as
+                    in, always have a tab open). all tabButtons in the group need to have this attribute set to the
+                    same value in order to work properly
+                </p>
+<pre>
+&lt;button class="tabButton" data-tab="sixthTab" data-tab-active="always"&gt;Sixth Tab&lt;/button&gt;
+&lt;div class="tab" id="sixthTab" data-tab-group="groupA"&gt;
+    put whatever content in here!
+&lt;/div&gt;
+&lt;button class="tabButton" data-tab="seventhTab" data-tab-active="always"&gt;Seventh Tab&lt;/button&gt;
+&lt;div class="tab" id="seventhTab" data-tab-group="groupA"&gt;
+    put whatever content in here!
+&lt;/div&gt;
+</pre>
+                <p>
+                    &emsp;and that's how to use the code! finally, here's the actual script (and style).
+                </p>
+<pre>
+/* first, the style. there's a very small bit of *required* styling, but you can add whatever you like beyond that */
+.tab {
+    display: none;
+}
+
+.tab.active {
+    display: block;
+}
+/* if you don't care about supporting internet explorer 8 and earlier you can replace those with: */
+.tab:not(.active) {
+    display: none;
+}
+/* to style the active tabButton you can do this: */
+.tabButton.active {
+    /* style in here */
+}
+</pre>
+<pre>
+// now the script!
+
+// add the "default" tab group to tab elements missing one
+for (const elem of document.getElementsByClassName("tabButton")) {
+    if (elem.getAttribute("data-tab-group") === null) {
+        elem.setAttribute("data-tab-group", "default");
+    }
+}
+for (const elem of document.getElementsByClassName("tab")) {
+    if (elem.getAttribute("data-tab-group") === null) {
+        elem.setAttribute("data-tab-group", "default");
+    }
+}
+
+// add the click event listener to all tabButtons
+for (const button of document.getElementsByClassName("tabButton")) {
+    button.addEventListener("click", (event) => {
+        // flag if the clicked button is already active
+        const isActive = button.classList.contains("active");
+        
+        // set all tabs and tabButtons with the same group as our button's group to not active
+        Array.from(document.getElementsByClassName("tabButton"))
+            .filter((elem) => elem.getAttribute("data-tab-group") === button.getAttribute("data-tab-group"))
+            .map((elem) => elem.classList.remove("active"));
+        Array.from(document.getElementsByClassName("tab"))
+            .filter((elem) => elem.getAttribute("data-tab-group") === button.getAttribute("data-tab-group"))
+            .map((elem) => elem.classList.remove("active"));
+        
+        // if this tab group is allowed to have no tabs open, and the clicked button was active, toggle it off
+        // otherwise, add active to the clicked button and paired tab
+        if (button.getAttribute("data-tab-active") === "always" || !isActive) {
+            button.classList.add("active");
+            document.getElementById(button.getAttribute("data-tab")).classList.add("active");
+        }
+    });
+}
+</pre>
+                <p>
+                    &emsp;Beyond those styles you can pretty much do whatever you like. the IE8-friendly
+                    version makes it more difficult to change the display property on tabs, but the non-IE8
+                    one is quite simple. you can style the tabButtons as you like too, and the active version
+                    like shown.
+                </p>
+                {{ copying_playground }}
+            </div>
+        </main>
+        {{ after }}
+    </body>
+</html>

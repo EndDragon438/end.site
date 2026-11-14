@@ -21,6 +21,31 @@
                     <a href="/stylesheets/themeswitcher.css">a stylesheet</a> for the widget which just selects
                     whichever input is checked, and sets a bunch of CSS variables accordingly.
                 </p>
+<pre>
+&lt;!-- markup --&gt;
+&lt;!-- you can structure and style this however you like, and use different inputs, but i've gone with the radio button--&gt;
+&lt;div id="themePicker"&gt;
+    &lt;input type="radio" name="colours" id="lightColours"&gt;
+    &lt;label for="lightColours"&gt;Light&lt;/label&gt;
+    
+    &lt;!-- you'll notice the "checked" here, that's setting darkColours as the default theme --&gt;
+    &lt;input type="radio" name="colours" id="darkColours" checked&gt;
+    &lt;label for="darkColours"&gt;Dark&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;!-- style --&gt;
+body:has(#lightColours:checked) {
+    --colour-foreground: #000000;
+    --colour-background: #ffffff;
+}
+body:has(#darkColours:checked) {
+    --colour-foreground: #ffffff;
+    --colour-background: #000000;
+}
+&lt;!-- the same structure is used for whichever themes you want --&gt;
+&lt;!-- because it's all CSS variables, you can modify *so much* --&gt;
+&lt;!-- colours, fonts, backgrounds, images, if it's possible in CSS you can theme it!--&gt;
+</pre>
                 <p>
                     &emsp;Now, on its own this is a perfectly functional theme switcher! The only issue is that
                     whichever theme the user picks isn't gonna be remembered when they navigate to a new page,
@@ -30,6 +55,45 @@
                     then whenever a page loads, it checks the stored value and changes which input is checked
                     based on that!
                 </p>
+<pre>
+// List of the theme types. used for localStorage variable names and HTML input names
+const themes = ['colours', 'fonts'];
+
+// Make sure localStorage has *some* value, and if not set to the default value
+if (!themes.every((elem) => localStorage['data-' + elem])) {
+    saveTheme();
+}
+
+// On page load, load the currently selected theme from localStorage
+loadTheme();
+
+// Save theme whenever the themePicker changes
+document.getElementById('themePicker').addEventListener('click', (event) => saveTheme());
+
+// set the localStorage variable to the checked input's ID
+function saveTheme() {
+    for (const theme of themes) {
+        localStorage['data-' + theme] = document.querySelector(`#themePicker input[name="${theme}"]:checked`).id;
+    }
+}
+
+// check/uncheck theme inputs depending on which theme is stored in localStorage
+function loadTheme() {
+    // for each theme type
+    for (const theme of themes) {
+        // for each &lt;input&gt; option for the theme
+        for (const elem of document.querySelectorAll(`#themePicker input[name="${theme}"]`)) {
+            // if localStorage has a saved value, and that value matches this option, check it
+            if (localStorage['data-' + theme] && localStorage['data-' + theme] === elem.id) {
+                elem.checked = true;
+            } else {
+                // otherwise, uncheck it
+                elem.checked = false;
+            }
+        }
+    }
+}
+</pre>
                 <p>
                     &emsp;This implementation builds on my old theme switcher, and the improvements are largely
                     inspired by <a href="https://notnite.com/">notnite's</a> theme switcher which was an epiphany

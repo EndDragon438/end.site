@@ -35,6 +35,7 @@
                     <div>
                         <ul>
                             <li><a href="./theme.html">Theme switcher</a></li>
+                            <li><a href="./js_tabs.html">JS Tabs</a></li>
                         </ul>
                     </div>
                 </details>
