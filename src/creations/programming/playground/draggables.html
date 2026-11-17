@@ -53,11 +53,11 @@ for (const elem of document.getElementsByClassName("draggable")) {
             elem.style.left = (event.x - offset.x) + "px";
             elem.style.top = (event.y - offset.y) + "px";
         }
-    });
-    // when the mouse is released, remove the events
-    document.addEventListener("mouseup", (event) => {
-        document.onmousemove = null;
-        document.onmouseup = null;
+        // when the mouse is released, remove the events
+        document.addEventListener("mouseup", (event) => {
+            document.onmousemove = null;
+            document.onmouseup = null;
+        });
     });
 }
 </pre>
