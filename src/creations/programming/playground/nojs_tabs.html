@@ -80,23 +80,18 @@ div.tab:target {
                 </p>
 <pre>
 &lt;!-- style --&gt;
+/* these are all the styles for the open tabs */
 details.tab > div {
     position: absolute;
     /* can also do `left: 0;` if you prefer them on the left, or mix n match. */
-    /* if they're going *all* the way left try giving their parent `position: relative;` */
     right: 0; 
-    transform: translateY(...); /* Use if your divs are too high/low, often due to padding */
-    /* ... */
+    transform: translateY(...); /* Use if your divs are too high/low, often due to padding (match the padding value if so) */
+    /* ... whatever other styles you want... */
 }
 
-/* hide tabs that aren't open */
-details.tab:not([open]) + div {
-    display: none;
-}
-
-/* you can style the active tab like this */
-details.tab[open] + div {
-    /* ... */
+/* if the open tabs aren't aligning to the left/right properly, add this: */
+details.tab {
+    position: relative;
 }
 
 &lt;!-- markup --&gt;
