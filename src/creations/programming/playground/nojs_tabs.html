@@ -14,7 +14,7 @@
                     and downs. i know three of them, which i'll explain here. i'll go in (subjective) order
                     of usefulness.
                 </p>
-                <h2>1: Input/Label Based</h2>
+                <h2 id="input_label">1: Input/Label Based</h2>
                 <p>
                     &emsp;This is the implementation i use most frequently. It allows multiple groups of tabs (including
                     nested groups!), and lets you have multiple places to click to open up a tab. The main limitation of
@@ -41,7 +41,7 @@ input.tab:not(:checked) + div {
     &lt;!-- tab content here --&gt;
 &lt;/div&gt;
 </pre>
-                <h2>2: Anchor (Link) Based</h2>
+                <h2 id="anchor">2: Anchor (Link) Based</h2>
                 <p>
                     &emsp;This is a very common method, and it's quite simple to set up. It's advantages are that you can
                     have a different default tab open when visiting the page just by changing an href, it's quite easy to
@@ -70,7 +70,7 @@ div.tab:target {
                     &emsp;For this one, if you'd like to have a default tab without having to add <code>#defaultTab</code> (or whatever
                     the id is) to the end of all your links to the page, you've gotta group the tabs together. <a href="https://sainthood.xyz/code/snippets/css-tabs-with-default-open-tab.html">here's a guide for that</a>
                 </p>
-                <h2>3: Details/Summary Based</h2>
+                <h2 id="details_summary">3: Details/Summary Based</h2>
                 <p>
                     &emsp;This is a method I haven't seen anyone else use, which is fair. The primary benefit of this method
                     is that the active tab can be styled, it's quite easy to have a tab group with no tabs open (useful
