@@ -10,13 +10,13 @@
             <div>
                 <h1>NoJS Tabs</h1>
                 <p>
-                    &emsp;There are several different implementations of JS-free tabs, each with their own ups
+                    There are several different implementations of JS-free tabs, each with their own ups
                     and downs. i know three of them, which i'll explain here. i'll go in (subjective) order
                     of usefulness.
                 </p>
                 <h2 id="input_label">1: Input/Label Based</h2>
                 <p>
-                    &emsp;This is the implementation i use most frequently. It allows multiple groups of tabs (including
+                    This is the implementation i use most frequently. It allows multiple groups of tabs (including
                     nested groups!), and lets you have multiple places to click to open up a tab. The main limitation of
                     this method is that without JS you can't style the buttons for the active tab (though there has been
                     some talk in the web working groups about adding functionality that would fix this for several years.
@@ -43,36 +43,42 @@ input.tab:not(:checked) + div {
 </pre>
                 <h2 id="anchor">2: Anchor (Link) Based</h2>
                 <p>
-                    &emsp;This is a very common method, and it's quite simple to set up. It's advantages are that you can
+                    This is a very common method, and it's quite simple to set up. It's advantages are that you can
                     have a different default tab open when visiting the page just by changing an href, it's quite easy to
                     use, the tab controls can be anywhere (even on other pages as mentioned), and the active tab can be styled.
-                    The biggest disadvantage is that you can only have one tab group per page.
+                    The biggest disadvantage is that you can only have one tab group per page. This particular method also does
+                    not work on Internet Explorer, though it potentially could be modified to work.
                 </p>
 <pre>
 &lt;!-- style --&gt;
-div.tab:not(:target) {
+body:has(:target) .tab:not(:target),
+body:not(:has(:target)) .tab:not(.default) {
     display: none;
 }
 /* yup. that's it. */
 
 /* you can style the active tab like this */
-div.tab:target {
+tab:target {
     /* ... */
 }
-
 &lt;!-- markup --&gt;
-&lt;a href="#tabName">click me&lt;/a&gt; &lt;!-- this can go wherever, even on another page --&gt;
-&lt;div class="tab" id="tabName"&gt;
+&lt;a href="#tabNameOne">click me&lt;/a&gt; &lt;!-- this can go wherever, even on another page --&gt;
+&lt;div class="tab" id="tabNameOne"&gt;
+    &lt;!-- tab content here --&gt;
+&lt;/div&gt;
+&lt;a href="#tabNameTwo">click me&lt;/a&gt; &lt;!-- this can go wherever, even on another page --&gt;
+&lt;div class="tab default" id="tabNameTwo"&gt;
     &lt;!-- tab content here --&gt;
 &lt;/div&gt;
 </pre>
                 <p>
-                    &emsp;For this one, if you'd like to have a default tab without having to add <code>#defaultTab</code> (or whatever
-                    the id is) to the end of all your links to the page, you've gotta group the tabs together. <a href="https://sainthood.xyz/code/snippets/css-tabs-with-default-open-tab.html">here's a guide for that</a>
+                    Any element can have the <code>tab</code> class to make it a tab, and to make a tab open by default
+                    you can give it the <code>default</code> class. Each tab has an ID, and you open a tab by clicking a link
+                    with an href matching that ID. This implementation is largely drawn from <a href="https://sainthood.xyz/code/snippets/css-tabs-with-default-open-tab.html">Sainthood's</a> snippet.
                 </p>
                 <h2 id="details_summary">3: Details/Summary Based</h2>
                 <p>
-                    &emsp;This is a method I haven't seen anyone else use, which is fair. The primary benefit of this method
+                    This is a method I haven't seen anyone else use, which is fair. The primary benefit of this method
                     is that the active tab can be styled, it's quite easy to have a tab group with no tabs open (useful
                     for navigation menus and such), and it also is semantically accurate to a dropdown, which is also quite nice
                     for navs. It also lets you have a default open tab, and allows for multiple (nested) tab groups. The
@@ -104,8 +110,8 @@ details.tab {
 </pre>
                 <h2>Summary</h2>
                 <p>
-                    &emsp;So that's it! The three NoJS tab implementations i know of. If you've got any questions about any
-                    of them, feel free to ask me about it (About > Contact). I can also be found in  the r/neocities and Nekoweb
+                    So that's it! The three NoJS tab implementations i know of. If you've got any questions about any
+                    of them, feel free to ask me about it (<a href="/about#contact">contact</a>). I can also be found in  the r/neocities and Nekoweb
                     discord servers, which are good spots to ask for help with webdev things.
                 </p>
                 {{ copying_playground }}

@@ -140,6 +140,10 @@ main {
 +++   INLINE ELEMENTS   +++
 ===========================
 */
+p {
+    text-indent: 2em;
+}
+
 h1 {
     font-size: 1.75em;
     font-weight: bold;

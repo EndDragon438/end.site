@@ -90,6 +90,10 @@ main > * {
     margin: 1em 0;
 }
 
+p {
+    text-indent: 2em;
+}
+
 code, pre {
     background: var(--col-bg-lighter);
     color: var(--col-fg-alt);

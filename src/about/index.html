@@ -2,7 +2,6 @@
 <html lang="en">
     <head>
         {{ head }}
-        <link href="/stylesheets/tabs.css" rel="stylesheet" type="text/css" media="all">
         <style>
             /* irritatingly unresponsive image *shakes fist* */
             #bio + .tab > img:first-of-type {
@@ -36,6 +35,31 @@
                     }
                 }
             }
+            
+            main nav {
+                display: grid;
+                grid-template-columns: repeat(6, 1fr);
+                gap: 0.5em;
+                text-align: center;
+                @media screen and (width < 1300px) {
+                    grid-template-columns: repeat(3, 1fr);
+                    grid-template-rows: repeat(2, 1fr);
+                }
+            }
+            
+            main nav > * {
+                background: var(--col-bg-light);
+                border: 0.1em solid var(--col-fg);
+                border-radius: 8px;
+                font-size: 1.5em;
+                padding: 0.5em 0;
+            }
+            
+            /* anchor-based tabs */
+            body:has(:target) main .tab:not(:target),
+            body:not(:has(:target)) main .tab:not(.default) {
+                display: none;
+            }
         </style>
     </head>
     <body id="top">
@@ -43,16 +67,15 @@
         {{ header }}
         <main id="content">
             <div>
-                <nav class="tabList hTabs">
-                    <label class="tab" for="bio">Bio</label>
-                    <label class="tab" for="characters">Characters</label>
-                    <label class="tab" for="favorites">Favorites</label>
-                    <label class="tab" for="stuff">My Stuff</label>
-                    <label class="tab" for="site">Site</label>
-                    <label class="tab" for="contact">Contact</label>
+                <nav>
+                    <a href="#bio">Bio</a>
+                    <a href="#characters">Characters</a>
+                    <a href="#favorites">Favorites</a>
+                    <a href="#stuff">My Stuff</a>
+                    <a href="#site">Site</a>
+                    <a href="#contact">Contact</a>
                 </nav>
-                <input type="radio" class="tab" id="bio" name="tabs" checked>
-                <div class="tab">
+                <div class="tab default" id="bio">
                     <h2>Bio</h2>
                     <img class="creation-content" src="/resources/images/icon.webp" alt="a gray-scaled dragon with straight horns and a toothy grin, against a scribbled trans flag and theta-delta in the background">
                     <p>
@@ -62,22 +85,22 @@
                         <strong>Interests</strong>: learning new things, music, digital art, programming, reading<br>
                     </p>
                     <p>
-                        &emsp;ahhhhh i actually gotta describe myself oh no. here goes nothing
+                        ahhhhh i actually gotta describe myself oh no. here goes nothing
                     </p>
                     <p>
-                        &emsp;hiya! i'm end, or end draconis if you must. i'm a girl, a dragon, and a lil bit robot on occasion. my field of expertise is in computer science,
+                        hiya! i'm end, or end draconis if you must. i'm a girl, a dragon, and a lil bit robot on occasion. my field of expertise is in computer science,
                         where i particularly enjoy software development and direct tech support. i pick up and drop hobbies all the time, i really enjoy learning
                         new skills. i've tried my hand at embroidery (hope to get better), web development (clearly), wiki management (dropped now), drawing (getting
                         better!), 3d art (modelling, sculpting, texturing, animating, the works. also getting better!), and probably more that i've forgotten. i really
                         want to learn more about making music and drawing, i like having an artistic outlet (though i do see programming as an artistic kinda thing).
                     </p>
                     <p>
-                        &emsp;i started this website a few years back as an escape from the swift decline of social media. i've spent a lot of my life on the computer,
+                        i started this website a few years back as an escape from the swift decline of social media. i've spent a lot of my life on the computer,
                         and the internet, and in recent years i've been trying to kinda get away from the mainstream internet to something that's all my own, and just for
                         fun. i use this site to toy around with web design, share things i'm working on, and (hopefully) to share my thoughts 'n writing.
                     </p>
                     <p>
-                        &emsp;if you'd like to let me know about an issue with the site, or just chat, feel free to contact me anywhere in the Contact tab!
+                        if you'd like to let me know about an issue with the site, or just chat, feel free to contact me anywhere in the Contact tab!
                     </p>
                     <h2>enjoy my mes</h2>
                     <div id="mymes">
@@ -92,8 +115,7 @@
                         <div><img class="animated" src="/resources/images/me_waving.gif" alt="dragon me waving hi!" title="hiiiii!"></div>
                     </div>
                 </div>
-                <input type="radio" class="tab" id="characters" name="tabs">
-                <div class="tab">
+                <div class="tab" id="characters">
                     <h2>Original Characters</h2>
                     <h3>Amaranth</h3>
                     &emsp;<a href="/creations/tags/oc-amaranth.html">tag page</a><br>
@@ -127,8 +149,7 @@
                     &emsp;<a href="/creations/tags/oc-snowreader.html">tag page</a><br>
                     &emsp;Snowreader is relaxed and friendly dragon. She is a Nightwing/Icewing hybrid from the Wings of Fire universe. You can find his bio <a href="/creations/writing/snowreader_bio.html">here</a>.
                 </div>
-                <input type="radio" class="tab" id="favorites" name="tabs">
-                <div class="tab">
+                <div class="tab" id="favorites">
                     <h2>My Favourites</h2>
                     
                     <h3>Books</h3>
@@ -165,8 +186,7 @@
                         <li><a href="https://youtu.be/cc8Ob0fXEyc" target="blank">Growing Wings</a>, by The Land<br>(also meee :3)</li>
                     </ul>
                 </div>
-                <input type="radio" class="tab" id="stuff" name="tabs">
-                <div class="tab">
+                <div class="tab" id="stuff">
                     <h2>My Stuff</h2>
                     <h3 style="margin:0.5em;">Software</h3>
                     <ul>
@@ -188,8 +208,7 @@
                     </ul>
                     i hope to never buy hardware again. still, things will break someday.
                 </div>
-                <input type="radio" class="tab" id="site" name="tabs">
-                <div class="tab">
+                <div class="tab" id="site">
                     <h2>Site</h2>
                     <p>
                         Written in VSCode, Kate, and VSCodium over the years. Serverless server-side includes provided by a custom Python
@@ -227,8 +246,7 @@
                         license (i.e. public domain). Attribution, is not necessary, but is appreciated!
                     </p>
                 </div>
-                <input type="radio" class="tab" id="contact" name="tabs">
-                <div class="tab">
+                <div class="tab" id="contact">
                     <h2>Socials</h2>
                     <div style="width: 40%; display: inline-block; margin-right: 4em;">
                         <h3>tumblr</h3>
