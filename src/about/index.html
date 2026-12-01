@@ -18,21 +18,15 @@
             }
             
             #mymes {
-                display: flex;
-                flex-flow: row wrap;
+                display: grid;
+                grid-template-columns: repeat(4, 24%);
                 gap: 0.5em;
                 align-items: center;
                 justify-content: center;
                 
-                & > div {
-                    max-width: 24%;
+                & > * {
+                    max-width: 100%;
                     border: 4px solid var(--col-fg);
-                    
-                    & > img {
-                        width: 100%;
-                        margin: auto;
-                        object-fit: cover;
-                    }
                 }
             }
             
@@ -104,18 +98,18 @@
                     </p>
                     <h2>enjoy my mes</h2>
                     <div id="mymes">
-                        <div><img class="animated" src="/resources/images/me_agree.gif" alt="dragon me looking upwards and pointing" title="agreeeee"></div>
-                        <div><img src="/resources/images/me_eepy_derg.png" alt="dragon me sleeping in a bed looking away" title="eepy"></div>
-                        <div><img src="/resources/images/me_exhausted.png" alt="dragon me lying down with snout stuffed in a hole in the ground giving a thumbs up, with the text 'i'm fucking exhausted so i'm not gonna do that' over the top" title="exhausted"></div>
-                        <div><img class="animated flashing" src="/resources/images/me_fucked.gif" alt="dragon me being distorted in a spiky way" title="imfucked"></div>
-                        <div><img src="/resources/images/me_im_all_ears.png" alt="dragon me with cartoonishly large ears" title="im all ears"></div>
-                        <div><img class="animated" src="/resources/images/me_on_my_way.gif" alt="dragon me quickly flying from the left to the right of the image" title="on my way"></div>
-                        <div><img class="animated" src="/resources/images/me_PLEASE.gif" alt="dragon me staring at the viewer with glistening pleading eyes" title="pleeeeeaaaaasssse"></div>
-                        <div><img class="animated flashing" src="/resources/images/me_spontaneous_combustion.gif" alt="dragon me shaking violently" title="im gonna combust"></div>
-                        <div><img class="animated" src="/resources/images/me_waving.gif" alt="dragon me waving hi!" title="hiiiii!"></div>
-                        <div><img src="/resources/images/keep on trucking.png"></div>
-                        <div><img src="/resources/images/whelp time.png" alt="dragon me with a binkie" title="whelp time!"></div>
-                        <div><img class="animated" src="/resources/images/mama time.gif" alt="dragon me sleeping, breathing in and out, with the viewer wrapped under my wing" title="mama time"></div>
+                        <img class="animated" src="/resources/images/me_agree.gif" alt="dragon me looking upwards and pointing" title="agreeeee">
+                        <img src="/resources/images/me_eepy_derg.png" alt="dragon me sleeping in a bed looking away" title="eepy">
+                        <img src="/resources/images/me_exhausted.png" alt="dragon me lying down with snout stuffed in a hole in the ground giving a thumbs up, with the text 'i'm fucking exhausted so i'm not gonna do that' over the top" title="exhausted">
+                        <img class="animated flashing" src="/resources/images/me_fucked.gif" alt="dragon me being distorted in a spiky way" title="imfucked">
+                        <img src="/resources/images/me_im_all_ears.png" alt="dragon me with cartoonishly large ears" title="im all ears">
+                        <img class="animated" src="/resources/images/me_on_my_way.gif" alt="dragon me quickly flying from the left to the right of the image" title="on my way">
+                        <img class="animated" src="/resources/images/me_PLEASE.gif" alt="dragon me staring at the viewer with glistening pleading eyes" title="pleeeeeaaaaasssse">
+                        <img class="animated flashing" src="/resources/images/me_spontaneous_combustion.gif" alt="dragon me shaking violently" title="im gonna combust">
+                        <img class="animated" src="/resources/images/me_waving.gif" alt="dragon me waving hi!" title="hiiiii!">
+                        <img src="/resources/images/keep on trucking.png">
+                        <img src="/resources/images/whelp time.png" alt="dragon me with a binkie" title="whelp time!">
+                        <img class="animated" src="/resources/images/mama time.gif" alt="dragon me sleeping, breathing in and out, with the viewer wrapped under my wing" title="mama time">
                     </div>
                 </div>
                 <div class="tab" id="characters">
