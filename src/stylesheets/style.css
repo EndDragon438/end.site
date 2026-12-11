@@ -49,10 +49,10 @@
 
 @media (prefers-color-scheme: light) {
     :root {
-        --col-fg: #000000;
-        --col-fg-light: #000000;
-        --col-fg-lighter: #000000;
-        --col-fg-alt: #000000;
+        --col-fg: #111;
+        --col-fg-light: #111;
+        --col-fg-lighter: #111;
+        --col-fg-alt: #111;
         --col-bg: #ffffff;
         --col-bg-dark: #ffffff;
         --col-bg-light: #eeeeee;
@@ -102,6 +102,7 @@ body {
     font-family: var(--main-font);
     background: var(--background);
     color: var(--col-fg);
+    line-height: 1.5em;
 }
 
 main {
