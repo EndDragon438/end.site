@@ -102,7 +102,7 @@ body {
     font-family: var(--main-font);
     background: var(--background);
     color: var(--col-fg);
-    line-height: 1.5em;
+    line-height: 1.5;
 }
 
 main {
@@ -168,7 +168,7 @@ strong {
     font-weight: bold;
 }
 
-code {
+code, kbd {
     font-family: var(--mono-font);
     background-color: var(--col-bg-light);
     padding: 0 0.5em;
@@ -193,6 +193,29 @@ a:hover {
 
 .caps {
     text-transform: uppercase;
+}
+
+.sectionLink:link, .sectionLink:visited {
+    text-decoration: none;
+    font-size: inherit;
+    font-weight: inherit;
+    color: var(--col-fg);
+    border: none;
+}
+
+.sectionLink::before {
+    content: "≫";
+    padding: 0 0.5em;
+    font-family: var(--mono-font);
+    color: var(--anchor);
+}
+
+.sectionLink:hover {
+    text-decoration: underline;
+}
+
+.sectionLink:hover::before {
+    text-decoration: none;
 }
 
 .focus-only:not(:focus) {
